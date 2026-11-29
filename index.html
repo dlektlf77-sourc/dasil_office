@@ -1,0 +1,64 @@
+```html
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>다실 오피스</title>
+<style>
+:root{--pink:#ff8fb8;--soft:#ffe3ee;--deep:#c2417a;--ink:#3a2530;--card:#fff7fa}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Noto Sans KR",sans-serif;background:var(--soft);color:var(--ink)}
+header{background:var(--pink);color:#fff;padding:18px 16px;font-size:20px;font-weight:700;text-align:center}
+nav{display:flex;gap:6px;padding:10px;overflow-x:auto;background:#fff}
+nav button{flex:0 0 auto;border:0;border-radius:18px;padding:8px 14px;background:var(--soft);color:var(--deep);font-size:14px}
+nav button.on{background:var(--deep);color:#fff}
+main{padding:14px}section{display:none}section.on{display:block}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(194,65,122,.15)}
+h2{margin:0 0 8px;font-size:16px;color:var(--deep)}p,li{font-size:14px;line-height:1.6;margin:4px 0}ul{padding-left:18px;margin:6px 0}
+textarea{width:100%;height:160px;border:1px solid var(--pink);border-radius:10px;padding:10px;font-size:14px;background:#fff}
+.tag{display:inline-block;background:var(--soft);color:var(--deep);border-radius:10px;padding:2px 8px;font-size:12px;margin-right:4px}
+small{color:#8a6b78}
+</style></head><body>
+<header>다실 오피스</header>
+<nav id="tabs"></nav>
+<main>
+<section id="office" class="on">
+<div class="card"><h2>오늘의 요약</h2><p>체험단, 듀오링고, 메모를 한곳에서 확인해요.</p><p><small>값은 직접 고쳐 쓰는 칸이에요. 개인정보는 넣지 않아요.</small></p></div>
+<div class="card"><h2>파트 분담</h2><ul><li>무신사: 꿍나</li><li>카카오: 꿍이</li><li>네이버: 루나</li></ul><small>12/1부터 적용</small></div>
+</section>
+<section id="trial">
+<div class="card"><h2>체험단 기준</h2><ul><li>남성용은 제외, 여성용·공용만</li><li>자동 신청 없음, 직접 고른 것만 진행</li><li>실물 사진과 상품 링크를 함께 확인</li><li>무신사는 49,900원 미만만</li></ul></div>
+<div class="card"><h2>무신사</h2><span class="tag">웹에서 목록 읽기</span><span class="tag">신청은 앱에서</span><p><small>목록은 여기에 직접 적어 두세요.</small></p></div>
+<div class="card"><h2>카카오 선물하기</h2><span class="tag">선물함 &gt; 선물 체험단</span><p><small>목록은 여기에 직접 적어 두세요.</small></p></div>
+<div class="card"><h2>네이버</h2><span class="tag">스토어별 콘텐츠 &gt; 무료체험</span><p><small>목록은 여기에 직접 적어 두세요.</small></p></div>
+</section>
+<section id="duo">
+<div class="card"><h2>듀오링고</h2><ul><li>알림: 매일 08:30</li><li>리그: 다이아몬드</li><li>연속 학습일: <b id="streak">직접 입력</b></li></ul><button id="setStreak" style="border:0;background:var(--pink);color:#fff;border-radius:10px;padding:8px 12px">연속 학습일 바꾸기</button></div>
+</section>
+<section id="memo">
+<div class="card"><h2>메모</h2><textarea id="note" placeholder="여기에 적으면 이 기기에 저장돼요"></textarea></div>
+</section>
+</main>
+<script>
+(function(){
+var names={office:"오피스",trial:"체험단",duo:"듀오링고",memo:"메모"};
+var nav=document.getElementById("tabs");
+function show(id){
+ var s=document.querySelectorAll("section"),b=nav.querySelectorAll("button"),i;
+ for(i=0;i<s.length;i++){s[i].className=s[i].id===id?"on":""}
+ for(i=0;i<b.length;i++){b[i].className=b[i].getAttribute("data-id")===id?"on":""}
+}
+Object.keys(names).forEach(function(k){
+ var b=document.createElement("button");b.textContent=names[k];b.setAttribute("data-id",k);
+ b.onclick=function(){show(k)};nav.appendChild(b);
+});
+show("office");
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var note=document.getElementById("note");note.value=get("note")||"";
+note.oninput=function(){set("note",note.value)};
+var st=document.getElementById("streak");if(get("streak")){st.textContent=get("streak")}
+document.getElementById("setStreak").onclick=function(){
+ var v=prompt("연속 학습일을 입력하세요");if(v){st.textContent=v;set("streak",v)}
+};
+})();
+</script>
+</body></html>
+```
