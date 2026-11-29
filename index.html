@@ -2,61 +2,134 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>다실 오피스</title>
 <style>
-:root{--pink:#ff8fb8;--soft:#ffe3ee;--deep:#c2417a;--ink:#3a2530;--card:#fff7fa}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Noto Sans KR",sans-serif;background:var(--soft);color:var(--ink)}
-header{background:var(--pink);color:#fff;padding:18px 16px;font-size:20px;font-weight:700;text-align:center}
-nav{display:flex;gap:6px;padding:10px;overflow-x:auto;background:#fff}
-nav button{flex:0 0 auto;border:0;border-radius:18px;padding:8px 14px;background:var(--soft);color:var(--deep);font-size:14px}
-nav button.on{background:var(--deep);color:#fff}
-main{padding:14px}section{display:none}section.on{display:block}
-.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(194,65,122,.15)}
-h2{margin:0 0 8px;font-size:16px;color:var(--deep)}p,li{font-size:14px;line-height:1.6;margin:4px 0}ul{padding-left:18px;margin:6px 0}
-textarea{width:100%;height:160px;border:1px solid var(--pink);border-radius:10px;padding:10px;font-size:14px;background:#fff}
-.tag{display:inline-block;background:var(--soft);color:var(--deep);border-radius:10px;padding:2px 8px;font-size:12px;margin-right:4px}
-small{color:#8a6b78}
+*{box-sizing:border-box}
+body{margin:0;background:#f6efe6;color:#2b2118;font-family:-apple-system,"Noto Sans KR",sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+.card{background:#fffdf9;border-radius:26px;padding:20px;margin-bottom:16px;box-shadow:0 2px 14px rgba(120,80,40,.10)}
+.eyebrow{font-size:11px;letter-spacing:.14em;color:#9a8470;font-weight:700;display:flex;align-items:center;gap:8px}
+.eyebrow:before{content:"";width:14px;height:2px;background:#e9a3a8;display:inline-block}
+.eyebrow span{margin-left:auto;letter-spacing:0;font-weight:500}
+h1{font-size:24px;line-height:1.35;margin:12px 0 8px}
+h1 em{font-style:normal;background:linear-gradient(transparent 60%,#ffd9b8 60%)}
+.sub{color:#8a7766;font-size:14px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #eadfd2;border-radius:20px;padding:8px 12px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;background:#fff}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.map{position:relative;margin-top:14px;border-radius:22px;overflow:hidden;background:#f3dcc0}
+.map svg{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);border:0;background:#fff;border-radius:18px;padding:7px 11px;font-size:13px;font-weight:700;color:#2b2118;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;white-space:nowrap}
+.pin:after{content:"";position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:#e0555f}
+.foot{display:flex;justify-content:space-between;font-size:12px;color:#9a8470;margin-top:12px}
+.row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #f0e6da;cursor:pointer}
+.row:last-child{border-bottom:0}
+.ico{width:48px;height:48px;border-radius:14px;background:#fbeee0;display:flex;align-items:center;justify-content:center;font-size:24px}
+.rt{font-weight:800;font-size:16px}.rs{font-size:13px;color:#8a7766;margin-top:3px}
+.go{margin-left:auto;color:#b9a898;font-size:20px}
+.sheet{position:fixed;inset:0;background:rgba(40,25,10,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.panel{background:#fffdf9;width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:20px;max-height:85vh;overflow:auto}
+.panel h2{margin:0 0 10px;font-size:20px}
+.panel label{display:block;font-size:12px;color:#9a8470;margin:12px 0 4px;font-weight:700}
+.panel input,.panel textarea{width:100%;border:1px solid #eadfd2;border-radius:12px;padding:10px;font-size:14px;background:#fff;font-family:inherit}
+.panel textarea{height:140px}
+.panel ul{padding-left:18px;margin:6px 0;font-size:14px;line-height:1.7}
+.close{margin-top:14px;width:100%;border:0;background:#2b2118;color:#fff;border-radius:14px;padding:12px;font-size:15px;font-weight:700}
 </style></head><body>
-<header>다실 오피스</header>
-<nav id="tabs"></nav>
-<main>
-<section id="office" class="on">
-<div class="card"><h2>오늘의 요약</h2><p>체험단, 듀오링고, 메모를 한곳에서 확인해요.</p><p><small>값은 직접 고쳐 쓰는 칸이에요. 개인정보는 넣지 않아요.</small></p></div>
-<div class="card"><h2>파트 분담</h2><ul><li>무신사: 꿍나</li><li>카카오: 꿍이</li><li>네이버: 루나</li></ul><small>12/1부터 적용</small></div>
-</section>
-<section id="trial">
-<div class="card"><h2>체험단 기준</h2><ul><li>남성용은 제외, 여성용·공용만</li><li>자동 신청 없음, 직접 고른 것만 진행</li><li>실물 사진과 상품 링크를 함께 확인</li><li>무신사는 49,900원 미만만</li></ul></div>
-<div class="card"><h2>무신사</h2><span class="tag">웹에서 목록 읽기</span><span class="tag">신청은 앱에서</span><p><small>목록은 여기에 직접 적어 두세요.</small></p></div>
-<div class="card"><h2>카카오 선물하기</h2><span class="tag">선물함 &gt; 선물 체험단</span><p><small>목록은 여기에 직접 적어 두세요.</small></p></div>
-<div class="card"><h2>네이버</h2><span class="tag">스토어별 콘텐츠 &gt; 무료체험</span><p><small>목록은 여기에 직접 적어 두세요.</small></p></div>
-</section>
-<section id="duo">
-<div class="card"><h2>듀오링고</h2><ul><li>알림: 매일 08:30</li><li>리그: 다이아몬드</li><li>연속 학습일: <b id="streak">직접 입력</b></li></ul><button id="setStreak" style="border:0;background:var(--pink);color:#fff;border-radius:10px;padding:8px 12px">연속 학습일 바꾸기</button></div>
-</section>
-<section id="memo">
-<div class="card"><h2>메모</h2><textarea id="note" placeholder="여기에 적으면 이 기기에 저장돼요"></textarea></div>
-</section>
-</main>
+<div class="wrap">
+<div class="card">
+<div class="eyebrow">WORKSPACE</div>
+<h1>다실님, 오늘 챙길 <em>4개 파트</em>가<br>준비돼 있어요</h1>
+<p class="sub">지도 위 핀을 누르면 그 파트가 바로 열려요.</p>
+<div class="chips">
+<div class="chip"><i class="dot" style="background:#4caf7a"></i>가동 4파트</div>
+<div class="chip"><i class="dot" style="background:#e0707a"></i>듀오링고 알림 08:30</div>
+<div class="chip"><i class="dot" style="background:#d9a03a"></i>12/1 무신사 시작</div>
+</div>
+</div>
+<div class="card">
+<div class="eyebrow">OFFICE MAP · 4 ROOMS<span>핀을 눌러 이동</span></div>
+<div class="map" id="map">
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+<polygon points="50,195 200,120 200,30 50,105" fill="#f6e3c8"/>
+<polygon points="200,120 350,195 350,105 200,30" fill="#eed3ae"/>
+<polygon points="200,120 350,195 200,270 50,195" fill="#d9a066"/>
+<polygon points="200,270 350,195 350,203 200,278 50,203 50,195" fill="#b9814a"/>
+<polygon points="70,150 120,125 120,170 70,195" fill="#c98f55"/>
+<polygon points="70,150 120,125 150,140 100,165" fill="#e1b07a"/>
+<polygon points="86,130 112,117 112,141 86,154" fill="#5a5048"/>
+<polygon points="89,133 109,123 109,138 89,148" fill="#f4f1ea"/>
+<polygon points="240,65 300,95 300,160 240,130" fill="#b5773f"/>
+<polygon points="246,72 294,96 294,108 246,84" fill="#d99a5c"/>
+<polygon points="246,92 294,116 294,128 246,104" fill="#d99a5c"/>
+<polygon points="246,112 294,136 294,148 246,124" fill="#d99a5c"/>
+<polygon points="305,70 340,88 340,128 305,110" fill="#c79b6a"/>
+<polygon points="309,76 336,90 336,122 309,108" fill="#e9d2a8"/>
+<polygon points="315,125 345,140 345,185 315,170" fill="#a8703b"/>
+<polygon points="315,125 345,140 345,146 315,131" fill="#d99a5c"/>
+<ellipse cx="205" cy="205" rx="26" ry="14" fill="#a46e3b" opacity=".35"/>
+<ellipse cx="205" cy="178" rx="28" ry="32" fill="#f4a9b0"/>
+<ellipse cx="195" cy="172" rx="3.5" ry="4.5" fill="#3b2a24"/>
+<ellipse cx="216" cy="172" rx="3.5" ry="4.5" fill="#3b2a24"/>
+<ellipse cx="189" cy="181" rx="5" ry="3" fill="#ee7f8c"/>
+<ellipse cx="222" cy="181" rx="5" ry="3" fill="#ee7f8c"/>
+<path d="M198 183 Q205 189 212 183" stroke="#3b2a24" stroke-width="2" fill="none" stroke-linecap="round"/>
+<polygon points="196,148 205,152 214,148 209,143 205,146 201,143" fill="#e87a8c"/>
+</svg>
+<button class="pin" data-r="musinsa" style="left:24%;top:58%">👕 무신사</button>
+<button class="pin" data-r="remind" style="left:40%;top:76%">⏰ 알림</button>
+<button class="pin" data-r="setok" style="left:56%;top:30%">💬 셋톡</button>
+<button class="pin" data-r="memo" style="left:78%;top:62%">📝 메모</button>
+</div>
+<div class="foot"><span>4개 방</span><span>꿍나 지원</span></div>
+</div>
+<div class="card">
+<div class="eyebrow">ROOM INDEX<span>방별 한 줄 현황</span></div>
+<div id="index"></div>
+</div>
+</div>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
 <script>
 (function(){
-var names={office:"오피스",trial:"체험단",duo:"듀오링고",memo:"메모"};
-var nav=document.getElementById("tabs");
-function show(id){
- var s=document.querySelectorAll("section"),b=nav.querySelectorAll("button"),i;
- for(i=0;i<s.length;i++){s[i].className=s[i].id===id?"on":""}
- for(i=0;i<b.length;i++){b[i].className=b[i].getAttribute("data-id")===id?"on":""}
+var rooms=[
+{id:"musinsa",ico:"👕",name:"무신사 체험단",def:"12/1부터 · 신청은 직접 앱에서",info:["여성용·공용만, 남성용 제외","49,900원 미만만","실물 사진과 상품 링크를 함께 정리","자동 신청 없음, 직접 고른 것만"]},
+{id:"remind",ico:"⏰",name:"알림",def:"듀오링고 매일 08:30",info:["듀오링고 알림: 매일 오전 8시 30분","2027-01-01 오전 9시: 연간 결제 확인 알림"]},
+{id:"setok",ico:"💬",name:"셋톡 방",def:"5분마다 확인 중",info:["방에서 부르면 답해요","결제·계정·개인정보는 방에서 처리하지 않아요"]},
+{id:"memo",ico:"📝",name:"메모",def:"자유 메모",info:["이 기기에만 저장돼요"]}
+];
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+var idx=document.getElementById("index");
+function renderIndex(){
+ idx.innerHTML="";
+ rooms.forEach(function(r){
+  var row=el("div","row");
+  row.appendChild(el("div","ico",r.ico));
+  var b=el("div");b.appendChild(el("div","rt",r.name));b.appendChild(el("div","rs",g("sum_"+r.id)||r.def));
+  row.appendChild(b);row.appendChild(el("div","go","›"));
+  row.onclick=function(){open(r.id)};
+  idx.appendChild(row);
+ });
 }
-Object.keys(names).forEach(function(k){
- var b=document.createElement("button");b.textContent=names[k];b.setAttribute("data-id",k);
- b.onclick=function(){show(k)};nav.appendChild(b);
-});
-show("office");
-function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-var note=document.getElementById("note");note.value=get("note")||"";
-note.oninput=function(){set("note",note.value)};
-var st=document.getElementById("streak");if(get("streak")){st.textContent=get("streak")}
-document.getElementById("setStreak").onclick=function(){
- var v=prompt("연속 학습일을 입력하세요");if(v){st.textContent=v;set("streak",v)}
-};
+var sheet=document.getElementById("sheet"),panel=document.getElementById("panel");
+function open(id){
+ var r=rooms.filter(function(x){return x.id===id})[0];if(!r)return;
+ panel.innerHTML="";
+ panel.appendChild(el("h2","",r.ico+" "+r.name));
+ var ul=el("ul");r.info.forEach(function(t){ul.appendChild(el("li","",t))});panel.appendChild(ul);
+ panel.appendChild(el("label","","한 줄 현황"));
+ var i=el("input");i.value=g("sum_"+id)||"";i.placeholder=r.def;
+ i.oninput=function(){s("sum_"+id,i.value);renderIndex()};panel.appendChild(i);
+ panel.appendChild(el("label","","메모"));
+ var t=el("textarea");t.value=g("memo_"+id)||"";t.placeholder="여기에 적으면 이 기기에 저장돼요";
+ t.oninput=function(){s("memo_"+id,t.value)};panel.appendChild(t);
+ var c=el("button","close","닫기");c.onclick=function(){sheet.className="sheet"};panel.appendChild(c);
+ sheet.className="sheet on";
+}
+sheet.onclick=function(e){if(e.target===sheet)sheet.className="sheet"};
+var pins=document.querySelectorAll(".pin");
+for(var k=0;k<pins.length;k++){(function(p){p.onclick=function(){open(p.getAttribute("data-r"))}})(pins[k])}
+renderIndex();
 })();
 </script>
 </body></html>
