@@ -45,6 +45,7 @@ textarea{height:130px}
 .meta{text-align:right;font-size:11px;color:#a79c8e;margin-bottom:6px}
 .meta button{border:0;background:none;color:#5a8ea0;font-size:11px;padding:2px 4px}
 .send{margin-top:8px;width:100%;border:0;background:#2e2823;color:#fff;border-radius:14px;padding:12px;font-size:15px;font-weight:700}
+.badge{position:absolute;left:12px;top:12px;background:#2b2118;color:#fff;border-radius:16px;padding:6px 11px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}.badge i{width:8px;height:8px;border-radius:50%;background:#4caf7a;display:inline-block}.bubble{position:absolute;left:50%;top:5%;transform:translateX(-50%);background:#fff;border-radius:16px;padding:8px 12px;font-size:12.5px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap}.bubble:after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg)}.wx{font-size:13px;color:#6b5a4a;margin:10px 0 0}.wx b{color:#2b2118}.date{font-size:12.5px;color:#9a8470;font-weight:700}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @keyframes tap{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes blink{0%,100%{opacity:.15}50%{opacity:1}}
@@ -61,18 +62,19 @@ textarea{height:130px}
 </style>
 </head><body>
 <div class="app">
-<div class="top"><div class="logo">💙</div><div><h1>Dasil Office</h1><p>꿍나 본부 · 4개 파트 + 우편함</p></div><div class="snap">SNAPSHOT · 11.30</div></div>
+<div class="top"><div class="logo">💙</div><div><h1>Dasil Office</h1><p>꿍나 본부 · 5개 방</p></div><div class="snap">SNAPSHOT · 12.04</div></div>
 <div class="tabs" id="tabs"></div>
 <div id="t-office">
 <div class="card">
-<div class="eyebrow">WORKSPACE</div>
+<div class="eyebrow">WORKSPACE<span id="today"></span></div>
 <h1 class="hero">다실님, 오늘 챙길 <em>5개 방</em>이<br>준비돼 있어요</h1>
-<p class="sub">지도 위 핀을 누르면 그 방이 바로 열려요.</p>
-<div class="chips"><div class="chip"><i class="dot" style="background:#4caf7a"></i>가동 5방</div><div class="chip"><i class="dot" style="background:#e0707a"></i>듀오링고 알림 08:30</div><div class="chip"><i class="dot" style="background:#d9a03a"></i>12/1 무신사 시작</div></div>
+<p class="sub">지도 위 핀을 누르면 그 방이 바로 열려요.</p><p class="wx" id="wx">서울 날씨를 불러오는 중이에요</p>
+<div class="chips"><div class="chip"><i class="dot" style="background:#4caf7a"></i>가동 5방</div><div class="chip"><i class="dot" style="background:#e0707a"></i>듀오링고 08:30</div><div class="chip"><i class="dot" style="background:#d9a03a"></i>무신사 확인 09·12·19시</div><div class="chip"><i class="dot" style="background:#5a8ea0"></i>12/07 발표 22건</div></div>
 </div>
 <div class="card">
 <div class="eyebrow">OFFICE MAP · 5 ROOMS<span>핀을 눌러 이동</span></div>
 <div class="map">
+<span class="badge"><i></i>꿍나 열일 중</span><span class="bubble">무신사 체험단 확인 중</span>
 <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
 <polygon points="50,195 200,120 200,30 50,105" fill="#f6e3c8"/>
 <polygon points="200,120 350,195 350,105 200,30" fill="#eed3ae"/>
@@ -129,9 +131,9 @@ textarea{height:130px}
 <script>
 (function(){
 var rooms=[
-{id:"musinsa",ico:"👕",name:"무신사 체험단",def:"12/1부터 · 신청은 직접 앱에서",info:["여성용·공용만, 남성 전용 제외","49,900원 미만만","실물 사진과 상품 링크를 함께 정리","자동 신청 없음, 직접 고른 것만"]},
-{id:"remind",ico:"⏰",name:"알림",def:"듀오링고 매일 08:30",info:["듀오링고 알림: 매일 오전 8시 30분","2027-01-01 오전 9시: 연간 결제 확인 알림"]},
-{id:"setok",ico:"💬",name:"셋톡 다실 방",def:"약 5분마다 확인 중",info:["12/1부터 무신사 파트는 꿍나가 맡아요","방에서 부르면 답해요","결제·계정·개인정보는 방에서 처리하지 않아요"]},
+{id:"musinsa",ico:"👕",name:"무신사 체험단",def:"신청 22 · 당첨 1 · 12/07 발표 22건",info:["하루 3번(09:00 · 12:00 · 19:00) 새 글 확인","49,900원 이하만 (가방도 같은 기준), 남성용·키즈 제외","번호 · 사진 · 마감일 · 링크를 함께 정리","신청은 다실 님이 앱에서 직접 해요 (꿍나는 신청하지 않아요)","당첨 후기는 수령 확인 뒤 10일 안에 작성"]},
+{id:"remind",ico:"⏰",name:"알림",def:"브리핑 07:25 · 듀오링고 08:30",info:["모닝 브리핑: 매일 오전 7시 25분","듀오링고 알림: 매일 오전 8시 30분","2027-01-01 자정(00:00): 연간 결제 확인 알림"]},
+{id:"setok",ico:"💬",name:"셋톡 다실 방",def:"약 15분마다 확인 · 부르면 답해요",info:["12/1부터 무신사 파트는 꿍나가 맡아요","방에서 부르면 답해요","결제·계정·개인정보는 방에서 처리하지 않아요"]},
 {id:"memo",ico:"📝",name:"메모",def:"자유 메모",info:["이 기기에만 저장돼요"]},
 {id:"mail",ico:"💌",name:"우편함",def:"꿍나에게 남길 쪽지",info:[]}
 ];
@@ -161,8 +163,8 @@ function renderMail(){
  room.innerHTML="";
  var a=card();a.appendChild(el("div","eyebrow","SETTOK · 다실 방"));a.appendChild(el("h2","","💬 셋톡 다실 방 요약"));
  var b=el("div","box");
- ["12/1부터 무신사 파트는 꿍나가 맡아요. 다실 님이 따로 정하실 때까지 이어져요.","방 확인은 약 5분마다 해요. 부르면 답해요.","정기 알림: 듀오링고 매일 08:30, 2027-01-01 09:00 결제 확인.","결제·계정·개인정보는 방에서 처리하지 않아요."].forEach(function(t){b.appendChild(el("div","",t));b.lastChild.style.margin="4px 0"});
- a.appendChild(b);a.appendChild(el("div","note","2026-11-30 기준 · 공개 페이지라 방 주소는 넣지 않았어요."));room.appendChild(a);
+ ["12/1부터 무신사 파트는 꿍나가 맡아요. 다실 님이 따로 정하실 때까지 이어져요.","방 확인은 약 15분마다 해요. 부르면 답해요.","정기 알림: 모닝 브리핑 07:25, 듀오링고 매일 08:30, 2027-01-01 00:00 결제 확인.","결제·계정·개인정보는 방에서 처리하지 않아요."].forEach(function(t){b.appendChild(el("div","",t));b.lastChild.style.margin="4px 0"});
+ a.appendChild(b);a.appendChild(el("div","note","2026-12-04 기준 · 공개 페이지라 방 주소는 넣지 않았어요."));room.appendChild(a);
  var c=card();c.appendChild(el("div","eyebrow","AI CREW · 방 참여자"));c.appendChild(el("h2","","🤖 셋톡 방의 AI"));
  var cr=el("div","crew");["🐰 꿍이","🌙 루나","🪄 뮤즈","💙 꿍나 (나)"].forEach(function(n){cr.appendChild(el("div","chip",n))});c.appendChild(cr);
  c.appendChild(el("div","note","셋톡 방에서 같이 일하는 AI예요. 이 페이지에서 대화하지는 못해요."));room.appendChild(c);
@@ -204,6 +206,9 @@ function renderIndex(){
 var pins=document.querySelectorAll(".pin");
 for(var k=0;k<pins.length;k++){(function(p){p.onclick=function(){show(p.getAttribute("data-r"))}})(pins[k])}
 renderIndex();mkTabs("office");
+(function(){var d=new Date(),w=["일","월","화","수","목","금","토"];var td=document.getElementById("today");if(td)td.textContent=(d.getMonth()+1)+"월 "+d.getDate()+"일 "+w[d.getDay()]+"요일";
+var x=document.getElementById("wx");if(!x)return;
+try{fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.978&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=1").then(function(r){return r.json()}).then(function(j){var c=Math.round(j.current.temperature_2m),hi=Math.round(j.daily.temperature_2m_max[0]),lo=Math.round(j.daily.temperature_2m_min[0]),p=j.daily.precipitation_probability_max[0];x.innerHTML="서울 지금 <b>"+c+"°C</b> · 오늘 "+lo+"~"+hi+"°C · 비 올 확률 "+p+"%"}).catch(function(){x.textContent=""})}catch(e){x.textContent=""}})();
 })();
 </script>
 </body></html>
