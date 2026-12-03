@@ -129,9 +129,9 @@ musinsa:{
 (function(){
 var D={
  snap:"SNAPSHOT · 12.04", asof:"12.04 04:00 기준", badge:"꿍나 열일 중", bubble:"무신사 체험단 확인 중", 
- chips:[["#4caf7a","가동 5방"],["#e0707a","듀오링고 08:30"],["#d9a03a","무신사 확인 09·12·19시"],["#5a8ea0","12/07 발표 22건"]],
- rooms:{musinsa:"신청 22 · 당첨 1 · 새 건 13 · 12/07 발표 22건",remind:"브리핑 07:25 · 듀오링고 08:30",setok:"약 15분마다 확인 · 부르면 답해요",memo:"자유 메모 · 이 기기에만 저장",mail:"꿍나에게 남길 쪽지"},
- remind:{head:"알림",line:"12-04 기준",items:[["07:25","모닝 브리핑","매일 · 날씨와 오늘 할 일"],["08:30","듀오링고 알림","매일"],["09 · 12 · 19시","무신사 체험단 확인","새 글 · 마감 임박 · 신청 결과"],["2027-01-01 00:00","연간 결제 확인","한 번"]]},
+ chips:[["#4caf7a","가동 5방"],["#e0707a","모닝 브리핑 09:00"],["#d9a03a","무신사 확인 09·12·19시"],["#5a8ea0","12/07 발표 22건"]],
+ rooms:{musinsa:"신청 22 · 당첨 1 · 새 건 13 · 12/07 발표 22건",remind:"모닝 브리핑 09:00 · 무신사 09·12·19시",setok:"약 15분마다 확인 · 부르면 답해요",memo:"자유 메모 · 이 기기에만 저장",mail:"꿍나에게 남길 쪽지"},
+ remind:{head:"알림",line:"12-04 기준",items:[["09:00","모닝 브리핑","매일 · 날씨와 오늘 할 일(무신사 확인과 함께)"],["09 · 12 · 19시","무신사 체험단 확인","새 글 · 마감 임박 · 신청 결과"],["2027-01-01 00:00","연간 결제 확인","한 번"]]},
  setok:{head:"셋톡 다실 방",line:"12-04 기준",items:["12/1부터 무신사 파트는 꿍나가 맡아요","방 확인은 약 15분마다 해요. 부르면 답해요","정기 브리핑은 각자 1:1 대화창으로 보내요","결제·계정·개인정보는 방에서 처리하지 않아요","최근 소식: 12-04 새벽 · 무신사 새 건 13개 확인, 후기(수딩 캄 크림) 등록 완료"]}
 };
 if(window.DASIL){var X=window.DASIL;if(X.asof)D.asof=X.asof;if(X.snap)D.snap=X.snap;if(X.roomsMusinsa)D.rooms.musinsa=X.roomsMusinsa;D.musinsa=X.musinsa;D.list=X.list;D.lastId=X.lastId}
@@ -204,7 +204,7 @@ function paint(){
  
  var cs=document.getElementById("chips");cs.innerHTML="";D.chips.forEach(function(c){var e=el("div","chip");var i=el("i","dot");i.style.background=c[0];e.appendChild(i);e.appendChild(document.createTextNode(c[1]));cs.appendChild(e)});renderIndex()}
 var pins=document.querySelectorAll(".pin");for(var k=0;k<pins.length;k++){(function(p){p.onclick=function(){show(p.getAttribute("data-r"))}})(pins[k])}
-var RT=[["07:25","모닝 브리핑","날씨와 오늘 할 일"],["08:30","듀오링고 알림","매일"],["09:00","무신사 확인 · 목록 전달","새 건 · 마감 임박 · 페이지 갱신"],["12:00","무신사 확인","새 건 · 마감 임박"],["19:00","무신사 확인 · 저녁 현황","새 건 · 신청 결과"]];
+var RT=[["09:00","모닝 브리핑 · 무신사 확인","날씨 · 오늘 할 일 · 새 건 · 페이지 갱신"],["12:00","무신사 확인","새 건 · 마감 임박"],["19:00","무신사 확인 · 저녁 현황","새 건 · 신청 결과"]];
 function paintRoutines(){var box=document.getElementById("routines");if(!box)return;box.innerHTML="";var n=new Date(),cur=n.getHours()*60+n.getMinutes(),nextSet=false,dn=0;RT.forEach(function(r){var p=r[0].split(":"),m=+p[0]*60+ +p[1];var row=el("div","rt2");var st="예정";if(m<=cur){row.className+=" done";st="완료";dn++}else if(!nextSet){nextSet=true;row.className+=" next";st="다음"}row.appendChild(el("div","tm",r[0]));var b=el("div");b.appendChild(el("div","nm",r[1]));b.appendChild(el("div","ds",r[2]));row.appendChild(b);row.appendChild(el("div","st2",st));box.appendChild(row)});var ev=el("div","rt2");ev.appendChild(el("div","tm","15분마다"));var b2=el("div");b2.appendChild(el("div","nm","셋톡 방 확인"));b2.appendChild(el("div","ds","부르면 답해요"));ev.appendChild(b2);ev.appendChild(el("div","st2","상시"));box.appendChild(ev);var one=el("div","rt2");one.appendChild(el("div","tm","2027-01-01"));var b3=el("div");b3.appendChild(el("div","nm","연간 결제 확인"));b3.appendChild(el("div","ds","00:00 · 한 번"));one.appendChild(b3);one.appendChild(el("div","st2","예약"));box.appendChild(one);document.getElementById("rcount").textContent=dn+"/"+RT.length+" 완료"}
 paintRoutines();setInterval(paintRoutines,60000);
 var d=new Date(),w=["일","월","화","수","목","금","토"];document.getElementById("today").textContent=(d.getMonth()+1)+"월 "+d.getDate()+"일 "+w[d.getDay()]+"요일";
